@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Estación virtual — Presentación</title>
+<style>
+:root{--ink:#122238;--muted:#52647a;--blue:#123d68;--cyan:#25c4c7;--mint:#dff8ef;--paper:#f4f8fc;--orange:#ffbd69}
+*{box-sizing:border-box}body{margin:0;background:#0b1726;color:var(--ink);font:20px/1.45 "Segoe UI",Arial,sans-serif}
+.deck{min-height:100vh;display:grid;place-items:center;padding:28px 28px 92px}
+.slide{display:none;position:relative;width:min(94vw,1280px);aspect-ratio:16/9;overflow:hidden;padding:7% 8%;border-radius:24px;background:linear-gradient(135deg,#fff 0%,#f2f8fc 75%,#e0f6f2 100%);box-shadow:0 28px 90px #0007}
+.slide.active{display:flex;flex-direction:column;justify-content:center}.slide:before{content:"";position:absolute;width:380px;height:380px;border-radius:50%;background:#25c4c71a;right:-120px;top:-150px}
+.kicker{color:#087d88;text-transform:uppercase;letter-spacing:.16em;font-size:.72em;font-weight:800}
+h1,h2,h3,p{margin-top:0}h1{font-size:clamp(2.4rem,5vw,5rem);line-height:1.04;max-width:900px;margin-bottom:24px;color:var(--blue)}h2{font-size:clamp(1.8rem,3.2vw,3rem);line-height:1.08;color:var(--blue);margin:0 0 25px}h3{font-size:1.15em;color:var(--blue);margin-bottom:8px}p,li{color:var(--muted)}ul{padding-left:1.2em;margin:.2em 0}li{margin:.45em 0}
+.subtitle{font-size:1.35em;max-width:760px}.meta{font-size:.8em;margin-top:30px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}.grid.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+.card{background:#fff;border:1px solid #dce8f1;border-radius:18px;padding:22px;box-shadow:0 8px 26px #1734510b}
+.tag{display:inline-block;background:var(--mint);color:#08755f;border-radius:30px;padding:5px 13px;font-size:.78em;font-weight:750;margin:4px}
+.big{font-size:1.6em;font-weight:800;color:#087d88}.flow{display:flex;align-items:center;justify-content:space-between;gap:12px}.flow .card{flex:1;text-align:center}.arrow{font-size:1.7em;color:#11a7a9}
+.code{white-space:pre-wrap;background:#102239;color:#d9f6f0;border-radius:14px;padding:18px 22px;font: .78em/1.55 Consolas,monospace}
+.evidence{display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:center}.evidence figure{margin:0}.evidence img{width:100%;max-height:390px;object-fit:contain;background:#fff;border-radius:12px;border:1px solid #dce8f1}.evidence figcaption{font-size:.7em;color:var(--muted);margin-top:6px}
+.footer{position:absolute;left:8%;right:8%;bottom:4%;display:flex;justify-content:space-between;color:#8091a3;font-size:.65em}
+.controls{position:fixed;left:0;right:0;bottom:18px;display:flex;align-items:center;justify-content:center;gap:16px;color:#dce7f1;font:14px "Segoe UI",Arial,sans-serif}
+button{border:1px solid #7890aa;background:#142b44;color:#fff;padding:9px 16px;border-radius:20px;cursor:pointer;font:inherit}button:hover{background:#1b3d5d}.count{min-width:52px;text-align:center}
+@media(max-width:700px){body{font-size:15px}.deck{padding:10px 10px 72px}.slide{width:100%;padding:7%;border-radius:12px}.grid{gap:9px}.card{padding:12px}.evidence img{max-height:210px}}
+@media print{@page{size:13.333in 7.5in;margin:0}body{background:#fff;font-size:16px}.deck{display:block;padding:0;min-height:auto}.slide,.slide.active{display:flex!important;width:13.333in;height:7.5in;aspect-ratio:auto;border-radius:0;box-shadow:none;page-break-after:always;break-after:page;padding:.65in .85in}.slide:last-child{page-break-after:auto;break-after:auto}.controls{display:none}.footer{bottom:.28in}}
+</style>
+</head>
+<body>
+<main class="deck" aria-label="Presentación de la estación virtual">
+<section class="slide active">
+  <span class="kicker">Internet de las cosas · ESP32 · Wokwi</span>
+  <h1>Estación virtual de temperatura y humedad</h1>
+  <p class="subtitle">Lectura con DHT22, clasificación NORMAL/ALERTA y publicación de datos por MQTT y HTTP.</p>
+  <p class="meta">Integrantes: Gonzalo Dávila Ochochoque · Pedro Junior Suarez Lavado</p>
+  <div><span class="tag">Simulación funcional</span><span class="tag">PlatformIO</span><span class="tag">MQTTX</span></div>
+  <div class="footer"><span>Proyecto ESP32</span><span>01</span></div>
+</section>
+<section class="slide">
+  <span class="kicker">01 · Propósito</span><h2>¿Qué resuelve?</h2>
+  <div class="grid">
+    <article class="card"><h3>Medir</h3><p>El DHT22 entrega temperatura y humedad al ESP32 por una interfaz digital.</p></article>
+    <article class="card"><h3>Interpretar</h3><p>La temperatura se compara con dos umbrales: mínimo de 18 °C y máximo de 30 °C.</p></article>
+    <article class="card"><h3>Comunicar</h3><p>La lectura se serializa como JSON y se transmite a un broker MQTT y a un endpoint HTTP.</p></article>
+    <article class="card"><h3>Demostrar</h3><p>Wokwi reproduce el circuito; MQTTX permite observar mensajes en tiempo real.</p></article>
+  </div>
+  <div class="footer"><span>Estación virtual de temperatura y humedad</span><span>02</span></div>
+</section>
+<section class="slide">
+  <span class="kicker">02 · Arquitectura</span><h2>Del sensor al usuario</h2>
+  <div class="flow">
+    <div class="card"><div class="big">DHT22</div><p>T y humedad</p></div><b class="arrow">→</b>
+    <div class="card"><div class="big">ESP32</div><p>Lectura y umbrales</p></div><b class="arrow">→</b>
+    <div class="card"><div class="big">Wi-Fi</div><p>Wokwi-GUEST</p></div>
+  </div>
+  <div class="grid" style="margin-top:20px">
+    <div class="card"><h3>MQTT · publicación/suscripción</h3><p>HiveMQ público · puerto 1883 · temas separados para lectura y estado.</p></div>
+    <div class="card"><h3>HTTP · petición/respuesta</h3><p>POST JSON a httpbin.org/post; el servidor devuelve un eco para validar la petición.</p></div>
+  </div>
+  <div class="footer"><span>Datos en dos canales de salida</span><span>03</span></div>
+</section>
+<section class="slide">
+  <span class="kicker">03 · Componentes</span><h2>Montaje virtual</h2>
+  <div class="grid">
+    <article class="card"><h3>ESP32 DevKit</h3><p>Microcontrolador con Wi-Fi integrado y GPIO para el sensor.</p></article>
+    <article class="card"><h3>DHT22</h3><p>Mide temperatura y humedad relativa; el muestreo se realiza cada 5 segundos.</p></article>
+    <article class="card"><h3>Conexiones</h3><p>VCC → 3V3 · SDA/DATA → GPIO 15 · GND → GND. El pin NC no se conecta.</p></article>
+    <article class="card"><h3>Herramientas</h3><p>VS Code + PlatformIO para compilar; Wokwi para simular; MQTTX para suscribirse.</p></article>
+  </div>
+  <div class="footer"><span>Diagrama almacenado en diagram.json</span><span>04</span></div>
+</section>
+<section class="slide">
+  <span class="kicker">04 · Lógica del firmware</span><h2>Una lectura, dos estados</h2>
+  <div class="grid">
+    <div class="code">cada 5 segundos:
+  leer humedad y temperatura
+  si alguna lectura es inválida:
+    informar error y esperar
+  estado = (T &lt; 18 o T &gt; 30)
+           ? ALERTA : NORMAL
+  construir JSON
+  publicar lectura + estado
+  enviar HTTP POST</div>
+    <div>
+      <article class="card"><h3>Rango NORMAL</h3><p><strong>18 °C ≤ T ≤ 30 °C</strong></p><span class="tag">Ejemplo: 25 °C</span></article>
+      <article class="card" style="margin-top:14px"><h3>Estado ALERTA</h3><p><strong>T &lt; 18 °C o T &gt; 30 °C</strong></p><span class="tag" style="background:#fff0dd;color:#a95200">Ejemplo: 31.4 °C</span></article>
+    </div>
+  </div>
+  <div class="footer"><span>La evaluación está en evaluarEstado()</span><span>05</span></div>
+</section>
+<section class="slide">
+  <span class="kicker">05 · Mensajes</span><h2>MQTT entrega dos topics</h2>
+  <div class="grid">
+    <article class="card"><h3>/lectura</h3><div class="code">{
+  "dispositivo": "esp32-estacion-01",
+  "muestra": 42,
+  "temperatura": 25,
+  "humedad": 60,
+  "estado": "NORMAL",
+  "umbral_min": 18,
+  "umbral_max": 30
+}</div></article>
+    <article class="card"><h3>/estado</h3><div class="code">NORMAL
+
+// o bien
+ALERTA</div><p>Filtro para MQTTX:</p><div class="code">esp32/estacion-virtual/davila-suarez/#</div></article>
+  </div>
+  <div class="footer"><span>Broker de pruebas: broker.hivemq.com:1883</span><span>06</span></div>
+</section>
+<section class="slide">
+  <span class="kicker">06 · Evidencias reales</span><h2>Mensajes recibidos en MQTTX</h2>
+  <div class="evidence">
+    <figure><img src="assets/mqttx-normal.png" alt="MQTTX recibe temperatura de 25 grados con estado NORMAL"><figcaption>NORMAL · 25 °C · humedad 60 %</figcaption></figure>
+    <figure><img src="assets/mqttx-alerta.png" alt="MQTTX recibe temperatura de 31.4 grados con estado ALERTA"><figcaption>ALERTA · 31.4 °C · humedad 60 %</figcaption></figure>
+  </div>
+  <p style="margin:15px 0 0">La salida serial también confirmó conexión Wi-Fi y HTTP 200.</p>
+  <div class="footer"><span>Prueba funcional de ambos estados</span><span>07</span></div>
+</section>
+<section class="slide">
+  <span class="kicker">07 · Cierre</span><h2>Resultados y aplicaciones</h2>
+  <div class="grid">
+    <article class="card"><h3>Validación</h3><p>Compilación PlatformIO exitosa; firmware.bin/firmware.elf generados; simulación Wokwi operativa.</p></article>
+    <article class="card"><h3>IoT en práctica</h3><p>El patrón puede adaptarse a invernaderos, aulas, almacenamiento y monitoreo ambiental.</p></article>
+    <article class="card"><h3>Mejoras posibles</h3><p>Usar TLS/autenticación, broker privado, persistencia histórica y alertas visuales o móviles.</p></article>
+    <article class="card"><h3>Nota de seguridad</h3><p>El broker de pruebas es público y MQTT 1883 no cifra; no transmitir datos sensibles.</p></article>
+  </div>
+  <p class="meta">Gracias</p><div class="footer"><span>ESP32 · DHT22 · MQTT · HTTP</span><span>08</span></div>
+</section>
+</main>
+<nav class="controls" aria-label="Controles de diapositivas">
+  <button type="button" id="prev" aria-label="Diapositiva anterior">← Anterior</button>
+  <span class="count" id="count" aria-live="polite">1 / 8</span>
+  <button type="button" id="next" aria-label="Siguiente diapositiva">Siguiente →</button>
+  <span>· Usa ← → o imprime como PDF</span>
+</nav>
+<script>
+const slides=[...document.querySelectorAll(".slide")],count=document.getElementById("count");let current=0;
+function show(n){current=(n+slides.length)%slides.length;slides.forEach((s,i)=>s.classList.toggle("active",i===current));count.textContent=`${current+1} / ${slides.length}`}
+document.getElementById("prev").addEventListener("click",()=>show(current-1));
+document.getElementById("next").addEventListener("click",()=>show(current+1));
+document.addEventListener("keydown",e=>{if(e.key==="ArrowRight"||e.key==="PageDown")show(current+1);if(e.key==="ArrowLeft"||e.key==="PageUp")show(current-1)});
+</script>
+</body>
+</html>

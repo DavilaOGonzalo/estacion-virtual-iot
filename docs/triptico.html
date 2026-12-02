@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tríptico — Estación virtual ESP32</title>
+<style>
+:root{--navy:#102f4e;--blue:#1b6688;--teal:#0c9da1;--mint:#dff5eb;--gold:#f4bd6d;--red:#db6b5f;--ink:#17324b;--muted:#5b6e80;--line:#d8e5ec}
+*{box-sizing:border-box}body{margin:0;background:#e9eff3;color:var(--ink);font-family:"Segoe UI",Arial,sans-serif}
+.instructions{width:297mm;max-width:calc(100% - 30px);margin:12px auto;padding:10px 14px;background:#fff;border:1px solid var(--line);border-radius:8px;color:var(--muted);font-size:12px}
+.sheet{width:297mm;height:210mm;margin:12px auto;background:#fff;display:grid;grid-template-columns:repeat(3,99mm);box-shadow:0 12px 36px #1c3a5324;overflow:hidden}
+.panel{position:relative;height:210mm;overflow:hidden;padding:10mm 8mm 15mm;border-right:1px solid #dce7ed;background:linear-gradient(145deg,#fff 60%,#edf7f5)}
+.panel:last-child{border-right:0}.panel:after{content:"";position:absolute;width:55mm;height:55mm;border-radius:50%;background:#0c9da10e;right:-30mm;bottom:-28mm}
+.panel:not(.cover){display:flex;flex-direction:column}
+.cover{background:linear-gradient(145deg,#102f4e 0%,#15566d 68%,#1a7b7c 100%);color:#fff;display:flex;flex-direction:column;justify-content:flex-start}
+.eyebrow{display:block;color:#087d84;font-size:9px;line-height:1.2;font-weight:900;text-transform:uppercase;letter-spacing:.14em;margin-bottom:3mm}
+.cover .eyebrow{color:#8fe4d7}.cover h1,.cover h2,.cover p{color:#fff}
+h1{position:relative;margin:5mm 0 4mm;font-size:28px;line-height:.98;letter-spacing:-.02em}h2{font-size:17px;line-height:1.08;margin:0 0 4mm;color:var(--navy)}
+h3{font-size:12px;line-height:1.15;margin:0 0 2mm;color:#087d84}p{font-size:11px;line-height:1.38;margin:0 0 3mm;color:var(--muted)}.cover p{color:#d7e9ed}
+.lead{font-size:13px;line-height:1.4}.cover .lead{font-size:14px}
+.hero-chip-row{display:flex;gap:2mm;margin:3mm 0}.hero-chip{border:1px solid #ffffff55;border-radius:20px;padding:2mm 3mm;font-size:10px;font-weight:800;background:#ffffff12}.hero-chip.normal{color:#beffe9}.hero-chip.alert{color:#ffd59a}
+.rule-table{width:100%;border-collapse:collapse;margin:2mm 0 3mm;font-size:10px}.rule-table td{padding:2.2mm;border:1px solid #dce7ec}.rule-table td:first-child{font-weight:800;color:var(--navy);width:55%}.normal-row{background:#edf9f4}.alert-row{background:#fff2e8}
+.card{background:#fff;border:1px solid var(--line);border-left:4px solid var(--teal);border-radius:8px;padding:3mm;margin:0 0 2.5mm;box-shadow:0 4px 12px #1b3c500b}.card p{margin:0}.card.teal{background:#eff9f7}.card.gold{border-left-color:var(--gold);background:#fffaf2}.card.red{border-left-color:var(--red);background:#fff6f3}
+.mini-grid{display:grid;grid-template-columns:1fr 1fr;gap:2mm}.mini-grid.three{grid-template-columns:repeat(3,1fr)}
+.metric{min-height:16mm;padding:2mm;border-radius:7px;background:#edf6fa;border:1px solid #dbe9ef;text-align:center}.metric strong{display:block;color:var(--blue);font-size:16px}.metric span{font-size:9px;color:var(--muted)}
+.diagram{position:relative;height:39mm;margin:3mm 0;padding:4mm 3mm;display:flex;align-items:center;justify-content:space-between;border-radius:10px;background:#eef7f8;border:1px solid #d2e8e8}
+.node{width:21mm;height:24mm;border-radius:8px;background:#fff;border:1px solid #bdd7dd;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;font-size:9px;font-weight:800;color:var(--navy);z-index:2}.node .icon{font-size:21px;line-height:1;margin-bottom:1mm}.arrow{color:var(--teal);font-size:21px;font-weight:900}
+.device{height:31mm;margin:2mm 0 3mm;display:grid;grid-template-columns:58% 42%;border-radius:10px;overflow:hidden;background:#f1f6f8;border:1px solid #dbe7ed}
+.device-visual{position:relative;padding:4mm;display:flex;align-items:center;justify-content:center}.esp{width:23mm;height:20mm;border-radius:3mm;background:#203e5a;position:relative;box-shadow:0 4mm 8mm #17324b20}.esp:before,.esp:after{content:"";position:absolute;top:3mm;bottom:3mm;width:4mm;background:repeating-linear-gradient(0deg,#f2bd73 0 1mm,#203e5a 1mm 2mm)}.esp:before{left:-3mm}.esp:after{right:-3mm}.esp-chip{position:absolute;inset:6mm 7mm;background:#f2f4ef;border-radius:1mm}.sensor{position:absolute;width:12mm;height:15mm;right:4mm;top:1mm;border:1.5mm solid #dce5e7;background:#f9fbfb;border-radius:6mm 6mm 2mm 2mm}.sensor:after{content:"";position:absolute;width:7mm;height:5mm;left:0.8mm;bottom:-5mm;border:1mm solid #dce5e7;border-top:0}
+.device-info{padding:4mm 3mm;background:#fff}.device-info strong{font-size:11px}.pin{display:block;font-size:9px;color:var(--muted);padding:1mm 0;border-bottom:1px solid #edf2f4}
+.steps{counter-reset:step}.step{position:relative;margin:0 0 2.5mm;padding:2.5mm 2mm 2.5mm 9mm;background:#fff;border:1px solid var(--line);border-radius:7px;font-size:10px;line-height:1.3}.step:before{counter-increment:step;content:counter(step);position:absolute;left:2mm;top:50%;transform:translateY(-50%);width:5mm;height:5mm;border-radius:50%;display:grid;place-items:center;background:var(--teal);color:#fff;font-size:9px;font-weight:900}
+.evidence{display:grid;grid-template-columns:1fr 1fr;gap:2mm;margin:2mm 0}.photo{margin:0;padding:1.5mm;border:1px solid var(--line);border-radius:7px;background:#fff}.photo img{display:block;width:100%;height:29mm;object-fit:contain;border-radius:4px}.photo figcaption{font-size:8.5px;text-align:center;margin-top:1.5mm;font-weight:800;color:var(--navy)}
+.topic{margin:2mm 0;padding:2.5mm;background:#15334d;border-radius:7px;color:#fff;font-size:8.5px;word-break:break-all}
+.footer{position:absolute;z-index:3;left:8mm;right:8mm;bottom:5mm;border-top:1px solid #bcd3dc;padding-top:2mm;font-size:8.5px;color:#7a8c9b;display:flex;justify-content:space-between}.cover .footer{border-color:#ffffff38;color:#d3e6ea}
+.context-flow{display:grid;grid-template-columns:repeat(3,1fr);gap:2mm;margin:4mm 0 3mm}
+.context-step{min-height:22mm;padding:3mm 2mm;text-align:center;border:1px solid #dbe8ed;border-radius:8px;background:#f5fafb}
+.context-step strong{display:block;font-size:16px;color:var(--teal);line-height:1.1}
+.context-step span{display:block;font-size:8.5px;color:var(--muted);margin-top:1mm}
+.validation-strip{margin-top:auto;margin-bottom:12mm;padding:3mm;border-radius:9px;background:linear-gradient(135deg,#eff8f5,#f8fbfd);border:1px solid #d6e7e3}
+.validation-strip strong{display:block;font-size:11px;color:var(--navy);margin-bottom:2mm}
+.validation-strip div{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5mm}
+.validation-strip span{padding:2mm 1mm;border-radius:6px;background:#fff;text-align:center;font-size:8.5px;color:var(--muted);border:1px solid #e1ebe8}
+.cover-summary{margin-top:auto;margin-bottom:12mm}.cover-summary .metric{background:#ffffff16;border-color:#ffffff22;color:#fff}.cover-summary .metric strong{color:#fff}.cover-summary .metric span{color:#d6e5ea}
+.panel:not(.cover){padding-top:8mm;padding-bottom:13mm}
+.panel-content{display:flex;flex-direction:column;gap:1mm;flex:1}
+.panel-content>.spacer{flex:1;min-height:2mm}
+.cover-illustration{display:block;width:100%;height:39mm;margin:2mm 0 1mm;border-radius:12px;background:#ffffff12}
+.evidence .photo img{height:43mm;object-fit:contain}
+.evidence .photo{display:flex;flex-direction:column;justify-content:center}
+.panel:not(.cover) h2{margin-bottom:3mm}
+.panel:not(.cover) .step{padding-top:3mm;padding-bottom:3mm}
+.panel:not(.cover) .card{padding:3.5mm;margin-bottom:3mm}
+.apps{display:grid;grid-template-columns:repeat(2,1fr);gap:2mm}.app{padding:2.5mm;border:1px solid var(--line);border-radius:7px;background:#fff;font-size:9.5px}.app strong{display:block;font-size:10px;color:var(--navy);margin-bottom:1mm}
+.qr-box{height:24mm;margin:3mm 0;display:grid;grid-template-columns:24mm 1fr;gap:3mm;align-items:center}.qr-art{height:24mm;border:3mm solid #fff;background:conic-gradient(#17324b 25%,#fff 0 50%,#17324b 0 75%,#fff 0);box-shadow:0 0 0 1px #d6e3ea;background-size:8mm 8mm}
+@media(max-width:850px){.instructions{display:none}.sheet{width:100%;height:auto;margin:0;grid-template-columns:repeat(3,minmax(0,1fr));box-shadow:none}.panel{height:70vw;min-height:520px;padding:24px 18px 44px}.panel h1{font-size:24px}.panel h2{font-size:16px}.panel p{font-size:10px}.footer{left:18px;right:18px}}
+@media print{.instructions{display:none}@page{size:A4 landscape;margin:0}.sheet{width:297mm;height:210mm;margin:0;box-shadow:none;page-break-after:always;break-after:page}.sheet:last-child{page-break-after:auto}.panel{-webkit-print-color-adjust:exact;print-color-adjust:exact}.cover-illustration,.flow-illustration,.device-photo{print-color-adjust:exact;-webkit-print-color-adjust:exact}}
+</style>
+</head>
+<body>
+<aside class="instructions"><strong>Impresión:</strong> A4 horizontal, doble cara, escala 100 % y márgenes 0. Exterior: solapa–contraportada–portada. Interior: componentes–flujo–evidencias.</aside>
+<main>
+<section class="sheet">
+  <article class="panel">
+    <div class="panel-content">
+    <span class="eyebrow">Solapa · Contexto</span>
+    <h2>El ambiente también comunica</h2>
+    <p class="lead">Temperatura y humedad influyen en el confort, los cultivos y la conservación de alimentos y materiales.</p>
+    <svg class="cover-illustration" viewBox="0 0 300 120" role="img" aria-label="Ilustración de una estación ambiental con sensor, microcontrolador y señal inalámbrica">
+      <defs><linearGradient id="board" x2="1" y2="1"><stop stop-color="#35b8ae"/><stop offset="1" stop-color="#14738b"/></linearGradient></defs>
+      <path d="M45 88h210" stroke="#9fe8dc" stroke-width="2" stroke-dasharray="5 6"/><rect x="45" y="35" width="118" height="58" rx="10" fill="url(#board)" stroke="#9fe8dc" stroke-width="2"/><rect x="83" y="48" width="42" height="32" rx="4" fill="#12334d"/><text x="104" y="68" text-anchor="middle" fill="#baf7ea" font-size="10" font-family="Arial">ESP32</text>
+      <path d="M104 48V26h46" fill="none" stroke="#ffd28f" stroke-width="3"/><rect x="143" y="12" width="48" height="34" rx="7" fill="#fff" stroke="#8dd8d0" stroke-width="2"/><circle cx="167" cy="28" r="8" fill="#f1bb70"/><text x="167" y="57" text-anchor="middle" fill="#e9ffff" font-size="8" font-family="Arial">DHT22</text><path d="M203 29q18 15 0 30M214 20q29 24 0 48M225 12q40 36 0 64" fill="none" stroke="#a7eee0" stroke-width="3" stroke-linecap="round"/><circle cx="196" cy="59" r="3" fill="#ffd28f"/><text x="104" y="108" text-anchor="middle" fill="#d8f6ee" font-size="9" font-family="Arial">MEDICIÓN · ANÁLISIS · AVISO</text>
+    </svg>
+    <div class="metric" style="margin:2mm 0"><strong>5 segundos</strong><span>entre muestras consecutivas</span></div>
+    <h3>Problema que aborda</h3>
+    <p>Las variaciones ambientales necesitan supervisión continua y un aviso oportuno. Esta estación virtual reproduce esa necesidad sin comprar sensores físicos.</p>
+    <h3>Objetivo</h3>
+    <p>Medir, clasificar y transmitir datos ambientales en tiempo real usando ESP32, DHT22, Wi-Fi, MQTT y HTTP.</p>
+    <div class="spacer"></div><div class="card gold"><strong>Dos umbrales</strong><p>18 °C mínimo y 30 °C máximo.</p></div>
+    </div>
+    <div class="footer"><span>Solapa exterior</span><b>ESTACIÓN VIRTUAL</b></div>
+  </article>
+
+  <article class="panel">
+    <div class="panel-content">
+    <span class="eyebrow">Contraportada · Aplicaciones</span>
+    <h2>Una red sencilla con usos reales</h2>
+    <div class="apps">
+      <div class="app"><strong>Invernaderos</strong>Control de condiciones de cultivo.</div>
+      <div class="app"><strong>Aulas y oficinas</strong>Confort térmico e higiene ambiental.</div>
+      <div class="app"><strong>Bodegas</strong>Protección de productos sensibles.</div>
+      <div class="app"><strong>Laboratorios</strong>Monitoreo y trazabilidad básica.</div>
+    </div>
+    <h3 style="margin-top:4mm">Competencias desarrolladas</h3>
+    <div class="mini-grid">
+      <div class="card"><strong>Lectura</strong><p>Protocolo digital del DHT22.</p></div>
+      <div class="card"><strong>Programación</strong><p>Umbrales, JSON y temporización.</p></div>
+      <div class="card"><strong>Conectividad</strong><p>Wi-Fi, MQTT y HTTP.</p></div>
+      <div class="card"><strong>Validación</strong><p>Wokwi y MQTTX con evidencias.</p></div>
+    </div>
+    <h3>Extensiones futuras</h3>
+    <p>Panel web, historial, TLS, credenciales, alertas móviles y almacenamiento persistente.</p>
+    <div class="spacer"></div><div class="card red"><strong>Importante</strong><p>HiveMQ 1883 es público y sin cifrado. No transmitir datos privados.</p></div>
+    </div>
+    <div class="footer"><span>ESP32 · DHT22 · MQTT · HTTP</span><b>IoT EDUCATIVO</b></div>
+  </article>
+
+  <article class="panel cover">
+    <span class="eyebrow">Proyecto de Internet de las cosas</span>
+    <h1>Estación virtual de temperatura y humedad</h1>
+    <p class="lead">ESP32 y DHT22 simulado en Wokwi</p>
+    <svg class="cover-illustration" viewBox="0 0 320 150" role="img" aria-label="Vista ilustrada del circuito ESP32 conectado al sensor DHT22">
+      <defs><linearGradient id="pcb" x2="0.9" y2="1"><stop stop-color="#267a88"/><stop offset="1" stop-color="#153b59"/></linearGradient></defs><path d="M30 116H288" stroke="#a7ecdc" stroke-width="2" stroke-dasharray="5 6"/><rect x="49" y="48" width="151" height="66" rx="12" fill="url(#pcb)" stroke="#8fe4d7" stroke-width="2"/><rect x="99" y="63" width="54" height="37" rx="4" fill="#e9f3ee"/><text x="126" y="86" text-anchor="middle" fill="#193d59" font-size="11" font-weight="bold" font-family="Arial">ESP32</text><g fill="#e5bf7b"><circle cx="62" cy="56" r="3"/><circle cx="62" cy="70" r="3"/><circle cx="62" cy="84" r="3"/><circle cx="62" cy="98" r="3"/><circle cx="187" cy="56" r="3"/><circle cx="187" cy="70" r="3"/><circle cx="187" cy="84" r="3"/><circle cx="187" cy="98" r="3"/></g><path d="M126 63V39h46" fill="none" stroke="#ffd28f" stroke-width="3"/><rect x="168" y="19" width="54" height="39" rx="8" fill="#f8fbfb" stroke="#9ce1d7" stroke-width="2"/><circle cx="195" cy="37" r="9" fill="#d6e4e6" stroke="#adc4c9" stroke-width="2"/><text x="195" y="70" text-anchor="middle" fill="#dff8ef" font-size="9" font-family="Arial">DHT22</text><path d="M241 35q15 14 0 29M251 27q25 22 0 45M262 18q36 34 0 63" fill="none" stroke="#a7eee0" stroke-width="3" stroke-linecap="round"/><circle cx="232" cy="64" r="4" fill="#ffd28f"/><text x="125" y="137" text-anchor="middle" fill="#d8f6ee" font-size="10" font-family="Arial">SENSOR AMBIENTAL CONECTADO</text>
+    </svg>
+    <div class="device" style="margin-top:1mm;height:31mm">
+      <div class="device-visual"><div class="esp"><span class="esp-chip"></span></div><div class="sensor"></div></div>
+      <div class="device-info" style="padding-top:5mm"><strong>ESP32</strong><span class="pin">DHT22 → GPIO 15</span><span class="pin">Wi-Fi virtual</span><span class="pin">MQTT + HTTP</span></div>
+    </div>
+    <div class="hero-chip-row"><span class="hero-chip normal">● NORMAL</span><span class="hero-chip alert">▲ ALERTA</span></div>
+    <h3 style="color:#99e8da;margin-top:2mm">Integrantes</h3>
+    <p>Gonzalo Dávila Ochochoque<br>Pedro Junior Suarez Lavado</p>
+    <div class="card" style="background:#ffffff12;border-color:#ffffff33;margin-top:auto;margin-bottom:11mm"><strong style="color:#fff">Entornos utilizados</strong><p style="color:#d7e9ed">Visual Studio Code · PlatformIO · Wokwi · MQTTX</p></div>
+    <div class="footer"><span>Proyecto funcional</span><b>2026</b></div>
+  </article>
+</section>
+
+<section class="sheet">
+  <article class="panel interior-panel">
+    <span class="eyebrow">Interior 1 · Componentes</span>
+    <h2>Montaje virtual completo</h2>
+    <svg class="device-photo" viewBox="0 0 320 130" role="img" aria-label="Diagrama ilustrado de las conexiones del ESP32 y DHT22"><rect x="27" y="31" width="135" height="75" rx="12" fill="#183e5b"/><rect x="69" y="49" width="52" height="38" rx="4" fill="#f2f5ef"/><text x="95" y="73" text-anchor="middle" fill="#193d59" font-size="11" font-weight="bold" font-family="Arial">ESP32</text><rect x="225" y="37" width="60" height="54" rx="10" fill="#fff" stroke="#afc8cc" stroke-width="3"/><circle cx="255" cy="60" r="11" fill="#d8e4e5"/><text x="255" y="106" text-anchor="middle" fill="#17324b" font-size="10" font-family="Arial">DHT22</text><path d="M162 49h63" stroke="#db6b5f" stroke-width="4"/><path d="M162 67h63" stroke="#0c9da1" stroke-width="4"/><path d="M162 85h63" stroke="#475d72" stroke-width="4"/><text x="194" y="43" text-anchor="middle" fill="#a34840" font-size="8" font-family="Arial">3V3</text><text x="194" y="63" text-anchor="middle" fill="#087c7e" font-size="8" font-family="Arial">GPIO 15</text><text x="194" y="82" text-anchor="middle" fill="#475d72" font-size="8" font-family="Arial">GND</text></svg>
+    <div class="device"><div class="device-info" style="grid-column:1/-1"><strong>Conexiones del sensor</strong><span class="pin">VCC → 3V3 · DATA → GPIO 15 · GND → GND · NC sin conexión</span></div></div>
+    <div class="mini-grid three" style="margin-top:3mm">
+      <div class="metric"><strong>3V3</strong><span>alimentación</span></div>
+      <div class="metric"><strong>15</strong><span>GPIO DATA</span></div>
+      <div class="metric"><strong>115200</strong><span>baudios</span></div>
+    </div>
+    <h3 style="margin-top:4mm">ESP32 DevKit</h3>
+    <p>Ejecuta el firmware Arduino, administra el Wi-Fi y mantiene al cliente MQTT activo.</p>
+    <h3>DHT22 / AM2302</h3>
+    <p>Entrega temperatura y humedad por un único pin digital. El proyecto espera al menos 5 segundos entre lecturas.</p>
+    <div class="card teal"><strong>Archivos del proyecto</strong><p><code>platformio.ini</code> · <code>wokwi.toml</code><br><code>diagram.json</code> · <code>src/main.cpp</code></p></div>
+    <div class="footer"><span>Wokwi · ESP32 · DHT22</span><b>PÁGINA 1</b></div>
+  </article>
+
+  <article class="panel interior-panel">
+    <span class="eyebrow">Interior 2 · Flujo</span>
+    <h2>Del sensor a la nube</h2>
+    <svg class="flow-illustration" viewBox="0 0 320 100" role="img" aria-label="Flujo de datos del sensor al ESP32 y a MQTT"><defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0 0L6 3L0 6" fill="none" stroke="#0c9da1" stroke-width="1.5"/></marker></defs><g fill="#fff" stroke="#bdd7dd" stroke-width="2"><rect x="12" y="24" width="75" height="52" rx="10"/><rect x="122" y="24" width="75" height="52" rx="10"/><rect x="232" y="24" width="75" height="52" rx="10"/></g><g fill="#0c9da1" font-family="Arial" text-anchor="middle"><text x="49" y="47" font-size="19">◉</text><text x="159" y="47" font-size="19">▣</text><text x="269" y="47" font-size="19">⇧</text></g><g fill="#17324b" font-family="Arial" font-size="10" font-weight="bold" text-anchor="middle"><text x="49" y="66">DHT22</text><text x="159" y="66">ESP32</text><text x="269" y="66">MQTT / HTTP</text></g><path d="M89 50h26M199 50h26" stroke="#0c9da1" stroke-width="3" marker-end="url(#arrow)"/></svg>
+    <div class="diagram">
+      <div class="node"><span class="icon">⌇</span>DHT22<br><small>Mide</small></div>
+      <b class="arrow">→</b>
+      <div class="node"><span class="icon">▦</span>ESP32<br><small>Evalúa</small></div>
+      <b class="arrow">→</b>
+      <div class="node"><span class="icon">≋</span>MQTT<br><small>Publica</small></div>
+    </div>
+    <div class="steps">
+      <div class="step">Conecta el ESP32 a la red virtual <strong>Wokwi-GUEST</strong>.</div>
+      <div class="step">Lee temperatura y humedad; descarta valores <strong>NaN</strong> como inválidos.</div>
+      <div class="step">Aplica los umbrales y construye el objeto <strong>JSON</strong>.</div>
+      <div class="step">Publica la lectura cada 5 segundos por MQTT y HTTP.</div>
+    </div>
+    <h3>Regla de estado</h3>
+    <table class="rule-table">
+      <tr class="normal-row"><td>18 °C ≤ temperatura ≤ 30 °C</td><td><strong>NORMAL</strong></td></tr>
+      <tr class="alert-row"><td>T &lt; 18 °C o T &gt; 30 °C</td><td><strong>ALERTA</strong></td></tr>
+    </table>
+    <div class="mini-grid">
+      <div class="card"><strong>MQTT</strong><p>broker.hivemq.com:1883</p></div>
+      <div class="card"><strong>HTTP</strong><p>POST a httpbin.org/post</p></div>
+    </div>
+    <div class="footer"><span>Arduino · ArduinoJson 7 · PubSubClient</span><b>PÁGINA 2</b></div>
+  </article>
+
+  <article class="panel interior-panel">
+    <span class="eyebrow">Interior 3 · Evidencias</span>
+    <h2>Resultados obtenidos</h2>
+    <div class="evidence">
+      <figure class="photo"><img src="assets/mqttx-normal.png" alt="Mensaje MQTT con estado NORMAL"><figcaption>25 °C · 60 % · NORMAL</figcaption></figure>
+      <figure class="photo"><img src="assets/mqttx-alerta.png" alt="Mensaje MQTT con estado ALERTA"><figcaption>31.4 °C · ALERTA</figcaption></figure>
+    </div>
+    <div class="topic">esp32/estacion-virtual/davila-suarez/#</div>
+    <div class="mini-grid">
+      <div class="card teal"><strong>MQTTX</strong><p>Conectado a HiveMQ y suscrito con QoS 0.</p></div>
+      <div class="card gold"><strong>HTTP</strong><p>La simulación confirmó código <strong>200</strong>.</p></div>
+    </div>
+    <h3 style="margin-top:3mm">Mensajes publicados</h3>
+    <div class="card"><strong>/lectura</strong><p>JSON con dispositivo, muestra, temperatura, humedad y estado.</p></div>
+    <div class="card red"><strong>/estado</strong><p>Texto corto: <strong>NORMAL</strong> o <strong>ALERTA</strong>.</p></div>
+    <div class="qr-box">
+      <div class="qr-art" aria-label="Elemento decorativo de datos digitales"></div>
+      <p><strong>Filtro MQTT usado</strong><br>Recibe todas las lecturas y estados del proyecto.</p>
+    </div>
+    <div class="footer"><span>Prueba funcional comprobada</span><b>PÁGINA 3</b></div>
+  </article>
+</section>
+</main>
+</body>
+</html>
