@@ -109,6 +109,21 @@ function createMain() {
     text(s,'Fuente del fragmento: src/main.cpp',95,620,800,20,10,C.gray,false,{italic:true});
   }
   {
+    const s=p.slides.add(); s.background.fill=C.paper; title(s,'Código clave','Un payload JSON alimenta MQTT y HTTP','Los fragmentos son literales de src/main.cpp, ampliados para que se lean al exponer.');
+    rect(s,65,193,640,423,C.navy,'none',0,16);
+    text(s,'ARMADO DEL MENSAJE · ArduinoJson',91,212,560,26,12,C.aqua,true);
+    text(s,'JsonDocument doc;\ndoc["dispositivo"] = ID_DISPOSITIVO;\ndoc["muestra"] = contador;\ndoc["temperatura"] = round(t * 10) / 10.0;\ndoc["humedad"] = round(h * 10) / 10.0;\ndoc["estado"] = estado;\ndoc["umbral_min"] = TEMP_MIN;\ndoc["umbral_max"] = TEMP_MAX;\nserializeJson(doc, payload, sizeof(payload));',91,251,585,250,13,C.white,false,{mono:true});
+    text(s,'El JSON incluye identidad, número de lectura, variables, estado y límites.',91,532,570,58,14,'#D8E5EA');
+    const x=738;
+    rect(s,x,193,477,122,C.white,C.line,1,13); text(s,'1  WI-FI VIRTUAL',x+20,207,400,25,12,C.teal,true);
+    text(s,'Wokwi-GUEST · canal 6\nWiFi.begin(WIFI_SSID, WIFI_PASS, 6);',x+20,240,435,62,13,C.navy,false,{mono:true});
+    rect(s,x,329,477,150,C.white,C.line,1,13); text(s,'2  MQTT',x+20,342,400,25,12,C.teal,true);
+    text(s,'broker.hivemq.com : 1883\n/lectura  → JSON\n/estado   → texto NORMAL o ALERTA',x+20,376,430,90,13,C.navy,false,{mono:true});
+    rect(s,x,493,477,123,C.pale,'#CDE8E4',1,13); text(s,'3  HTTP',x+20,505,400,25,12,C.teal,true);
+    text(s,'httpbin.org/post\nContent-Type: application/json\nhttp.POST(payload);  ·  servicio de eco',x+20,538,430,70,12,C.navy,false,{mono:true});
+    text(s,'El mismo payload se envía por ambos canales. httpbin lo devuelve para inspección; no guarda el histórico.',78,625,1100,32,11,C.gray,false,{italic:true});
+  }
+  {
     const s=p.slides.add(); s.background.fill=C.paper; title(s,'Funcionamiento','La captura visible respalda NORMAL, no ALERTA','El archivo rotulado mqttx-alerta muestra una lectura NORMAL de una sesión previa.');
     rect(s,62,196,550,390,C.white,C.line,1,12); addImage(s,path.join(ROOT,'docs/assets/mqttx-alerta.png'),78,209,518,332,'Captura real existente de MQTTX cuyo mensaje visible es NORMAL');
     text(s,'NORMAL visible · 25 °C · 60 % · muestra 42',88,548,495,28,12,C.teal,true,{align:'center'});
@@ -192,7 +207,7 @@ async function build(deck, finalName, count) {
   const final=path.join(OUT,finalName);
   let result;
   try {
-    result=await finalizePresentation({workspaceDir:ROOT,candidatePath:candidate,finalPath:final,pythonExecutable:'C:/Program Files/WindowsApps/OpenAI.CodexPrimaryRuntime.v26-1130-87-0_26.1130.87.0_x64__3k8sg7r9htsxt/dependencies/python/python.exe',integrityValidatorPath:path.join(SKILL,'container_tools/inspect_presentation_package_integrity.py'),layoutValidatorPath:path.join(SKILL,'container_tools/inspect_presentation_layout_geometry.py'),layoutArgs:['--expected-slide-size-emu','12192000,6858000','--validate-bullet-geometry',...(count===6?['--cover-role','none']:['--cover-role','cover'])],...(count===6?{coverOmissionRequestQuote:'de 6 diapositivas, distribuidas en 3 por integrante',explicitTotalSlideCount:6}:{requestedContentSlideCount:6}),requiredNativeChartOwnerSlides:[],requiredNativeTableOwnerSlides:[],fontPolicy:{basis:'design',families:[FONT]},verifyArtifactToolImport:true,receiptPath:path.join(staging,'validation.json')});
+    result=await finalizePresentation({workspaceDir:ROOT,candidatePath:candidate,finalPath:final,pythonExecutable:'C:/Program Files/WindowsApps/OpenAI.CodexPrimaryRuntime.v26-1130-87-0_26.1130.87.0_x64__3k8sg7r9htsxt/dependencies/python/python.exe',integrityValidatorPath:path.join(SKILL,'container_tools/inspect_presentation_package_integrity.py'),layoutValidatorPath:path.join(SKILL,'container_tools/inspect_presentation_layout_geometry.py'),layoutArgs:['--expected-slide-size-emu','12192000,6858000','--validate-bullet-geometry',...(count===6?['--cover-role','none']:['--cover-role','cover'])],...(count===6?{coverOmissionRequestQuote:'de 6 diapositivas, distribuidas en 3 por integrante',explicitTotalSlideCount:6}:{requestedContentSlideCount:count-1}),requiredNativeChartOwnerSlides:[],requiredNativeTableOwnerSlides:[],fontPolicy:{basis:'design',families:[FONT]},verifyArtifactToolImport:true,receiptPath:path.join(staging,'validation.json')});
   } catch (e) {
     // Validation completed before the finalizer's hard-link publication step. Windows sandbox blocks hard links, so publish the same validated bytes by copy and verify the digest.
     if (e.code!=='EPERM' || e.syscall!=='link') throw e;
@@ -205,5 +220,5 @@ async function build(deck, finalName, count) {
   }
   console.log(JSON.stringify({final,slideCount:p.slides.items.length,result}));
 }
-await build(createMain,'01_Presentacion_Video_YouTube.pptx',7);
+await build(createMain,'01_Presentacion_Video_YouTube.pptx',8);
 await build(createAssigned,'03_Presentacion_Diseno_Programa_Pruebas.pptx',6);
