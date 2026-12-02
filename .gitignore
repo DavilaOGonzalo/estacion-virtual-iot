@@ -1,4 +1,5 @@
 .pio/
+/ENTREGABLES-FINALES/
 .vscode/*
 !.vscode/extensions.json
 !.vscode/settings.json
